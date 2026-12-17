@@ -1,72 +1,1023 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Понятное лечение</title>
+<meta name="theme-color" content="#f4f9fa">
+<title>AIMED — понятная медицина</title>
+<meta name="description" content="AIMED — медицинский помощник, который объясняет назначения врача простыми словами.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%230d7778'/%3E%3Crect x='17' y='20' width='66' height='54' rx='21' fill='white'/%3E%3Ccircle cx='39' cy='47' r='5' fill='%230d7778'/%3E%3Ccircle cx='61' cy='47' r='5' fill='%230d7778'/%3E%3Cpath d='M39 60 Q50 70 61 60' fill='none' stroke='%230d7778' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 8v13m-7-7h14' stroke='%230d7778' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M50 75v7q0 10 10 10t10-10v-3' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='70' cy='77' r='5' fill='%2376d5d0'/%3E%3C/svg%3E">
+
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1c1f23;font:17px/1.65 system-ui,sans-serif}
-nav,main{max-width:38rem;margin:auto;padding:1.25rem 1.5rem}
-nav{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.95rem}
-nav a{color:#6b7178;text-decoration:none;padding-bottom:.2rem}
-nav a[aria-current]{color:#1c1f23;border-bottom:2px solid #1f6f5c}
-main{padding-top:2.5rem}
-h1{font-size:2rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 1rem}
-label{display:block;margin:1.5rem 0 .4rem;font-size:.95rem;color:#50565d}
-textarea,input{width:100%;font:inherit;color:inherit;padding:.75rem;border:1px solid #dfe2e5;border-radius:6px;background:#fff}
-button,.cta{display:inline-block;margin-top:1.5rem;font:500 1rem system-ui,sans-serif;padding:.75rem 1.5rem;border:0;border-radius:6px;background:#1f6f5c;color:#fff;text-decoration:none;cursor:pointer}
-button:disabled{opacity:.5}
-:focus-visible{outline:2px solid #1f6f5c;outline-offset:2px}
-#out{white-space:pre-wrap;border-top:1px solid #dfe2e5;padding-top:1.25rem;margin-top:1.5rem}
-#out:empty{display:none}
+:root {
+  --primary:#087d80;
+  --primary-dark:#075d62;
+  --primary-light:#e2f4f2;
+  --navy:#17384b;
+  --text:#243a48;
+  --muted:#738591;
+  --bg:#f4f8fa;
+  --white:#fff;
+  --border:#e4ecef;
+  --shadow:0 12px 40px rgba(28,70,83,.07);
+  --radius:20px;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.65 system-ui,-apple-system,sans-serif;
+}
+
+a {color:inherit;text-decoration:none}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.55;cursor:wait}
+:focus-visible {outline:3px solid #53bfc0;outline-offset:3px}
+
+.container {width:min(1160px,calc(100% - 40px));margin:auto}
+
+header {
+  background:rgba(255,255,255,.95);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(14px);
+}
+
+.header-inner {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:24px;
+  font-weight:850;
+  letter-spacing:-1px;
+  color:var(--navy);
+}
+
+.brand-icon {
+  width:43px;height:43px;
+  border-radius:14px;
+  background:var(--primary);
+  display:grid;place-items:center;
+  color:white;
+}
+
+.brand-icon svg {width:29px}
+
+.brand span {color:var(--primary)}
+
+nav {display:flex;align-items:center;gap:32px}
+
+nav a {
+  font-size:14px;
+  font-weight:600;
+  color:var(--muted);
+  transition:.2s;
+}
+
+nav a:hover,nav a[aria-current] {color:var(--primary)}
+
+.nav-button {
+  background:var(--primary);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:11px 19px;
+  font-weight:700;
+  font-size:14px;
+}
+
+.nav-button:hover,.primary-button:hover {background:var(--primary-dark)}
+
+section {scroll-margin-top:95px}
+[hidden] {display:none!important}
+
+.hero {
+  padding:72px 0 65px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 85% 35%,#dff3f1 0,transparent 35%),
+    linear-gradient(135deg,#f4f9fa,#edf7f7);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:40px;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--primary);
+  background:#e0f2f0;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+.eyebrow-dot {
+  width:7px;height:7px;border-radius:50%;
+  background:#20a69b;
+}
+
+h1 {
+  font-size:clamp(37px,5vw,58px);
+  line-height:1.13;
+  letter-spacing:-2px;
+  color:var(--navy);
+  margin:22px 0;
+  font-weight:800;
+}
+
+h1 span {color:var(--primary)}
+
+.hero-description {
+  max-width:510px;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+  margin:0 0 27px;
+}
+
+.primary-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:var(--primary);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:15px 23px;
+  font-weight:750;
+  transition:.2s;
+}
+
+.secondary-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:white;
+  color:var(--navy);
+  font-weight:700;
+}
+
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
+
+.hero-visual {
+  min-height:370px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.mascot-card {
+  width:min(100%,390px);
+  min-height:350px;
+  border-radius:34px;
+  background:linear-gradient(145deg,#e1f4f2,#cce9e9);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.mascot-card:before,.mascot-card:after {
+  content:"";
+  position:absolute;
+  border:1px solid rgba(8,125,128,.12);
+  border-radius:50%;
+  width:300px;height:300px;
+}
+
+.mascot-card:after {width:230px;height:230px}
+
+.robot {
+  position:relative;
+  z-index:2;
+  width:240px;
+  height:285px;
+}
+
+.robot svg {width:100%;height:100%;overflow:visible}
+
+.float-card {
+  position:absolute;
+  z-index:3;
+  background:white;
+  padding:12px 16px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  font-size:12px;
+  font-weight:750;
+  color:var(--navy);
+}
+
+.float-card.one {top:37px;left:-15px}
+.float-card.two {bottom:34px;right:-12px}
+
+.float-icon {
+  color:var(--primary);
+  font-size:17px;
+  margin-right:6px;
+}
+
+.trust-strip {
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+
+.trust-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:23px 0;
+  gap:15px;
+}
+
+.trust-item {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+}
+
+.trust-item strong {
+  display:block;
+  color:var(--navy);
+  font-size:14px;
+}
+
+.trust-icon {
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:var(--primary-light);
+  color:var(--primary);
+  font-size:19px;
+}
+
+.section {padding:76px 0}
+
+.section-heading {text-align:center;margin-bottom:37px}
+
+.section-heading h2 {
+  font-size:32px;
+  letter-spacing:-1px;
+  color:var(--navy);
+  margin:12px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  max-width:560px;
+  margin:auto;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.feature {
+  background:white;
+  padding:27px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:.2s;
+}
+
+.feature:hover {transform:translateY(-4px);box-shadow:var(--shadow)}
+
+.feature-icon {
+  width:52px;height:52px;
+  border-radius:15px;
+  background:var(--primary-light);
+  color:var(--primary);
+  display:grid;place-items:center;
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+.feature h3 {margin:0 0 9px;color:var(--navy);font-size:18px}
+.feature p {margin:0;color:var(--muted);font-size:14px}
+
+.ai-banner {
+  padding:0 0 76px;
+}
+
+.ai-panel {
+  background:linear-gradient(115deg,#0b626b,#0c8584);
+  color:white;
+  border-radius:27px;
+  padding:45px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  overflow:hidden;
+}
+
+.ai-panel h2 {font-size:30px;margin:0 0 10px}
+.ai-panel p {color:#d4eeee;max-width:550px;margin:0 0 23px}
+.ai-panel .primary-button {background:white;color:var(--primary-dark)}
+.ai-symbol {font-size:95px;opacity:.8}
+
+.about-card {
+  background:white;
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:var(--radius);
+  max-width:850px;
+  margin:auto;
+}
+
+.about-card h2 {color:var(--navy)}
+.about-card p {color:var(--muted)}
+
+.notice {
+  border-left:4px solid #e2a53b;
+  background:#fff9ec;
+  padding:15px 18px;
+  border-radius:0 12px 12px 0;
+  font-size:13px;
+  color:#755b2b;
+  margin-top:22px;
+}
+
+footer {
+  background:#17384b;
+  color:#d6e2e7;
+  padding:34px 0;
+}
+
+.footer-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+footer .brand {color:white}
+footer p {font-size:12px;color:#a9bdc8;margin:7px 0 0}
+
+/* AI page */
+
+.ai-page {padding:44px 0 75px}
+
+.breadcrumb {color:var(--muted);font-size:13px;margin-bottom:24px}
+.breadcrumb a {color:var(--primary);font-weight:700}
+
+.ai-layout {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) 300px;
+  gap:23px;
+  align-items:start;
+}
+
+.ai-main-card,.side-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.ai-main-card {padding:32px}
+
+.ai-title-row {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:8px;
+}
+
+.ai-mini-robot {
+  width:57px;height:57px;
+  border-radius:17px;
+  background:var(--primary-light);
+  display:grid;place-items:center;
+  color:var(--primary);
+  font-size:30px;
+}
+
+.ai-title-row h1 {
+  font-size:27px;
+  letter-spacing:-.8px;
+  margin:0;
+}
+
+.ai-subtitle {color:var(--muted);font-size:14px;margin:0 0 25px}
+
+.emergency {
+  background:#fff3f1;
+  border:1px solid #f3d7d3;
+  color:#9c3930;
+  border-radius:13px;
+  padding:15px 17px;
+  font-size:13px;
+  line-height:1.6;
+  margin:22px 0;
+}
+
+.emergency strong {display:block;margin-bottom:3px}
+
+.field-label {
+  display:block;
+  font-size:14px;
+  color:var(--navy);
+  font-weight:750;
+  margin:22px 0 8px;
+}
+
+textarea,input {
+  width:100%;
+  border:1px solid #dce6e9;
+  border-radius:12px;
+  padding:14px 15px;
+  background:#fbfdfe;
+  color:var(--text);
+  font-size:14px;
+  outline:none;
+  transition:.2s;
+}
+
+textarea {resize:vertical;min-height:145px;line-height:1.65}
+input {height:49px}
+
+textarea:focus,input:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(8,125,128,.09);
+}
+
+.field-hint {font-size:12px;color:var(--muted);margin:7px 0 0}
+
+#go {width:100%;margin-top:23px}
+
+#out {
+  display:none;
+  white-space:pre-wrap;
+  line-height:1.8;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  margin-top:20px;
+  background:#f8fbfc;
+  font-size:14px;
+}
+
+#out.visible {display:block}
+#out.loading {color:var(--primary);background:var(--primary-light)}
+
+.side-card {padding:23px}
+.side-card h3 {font-size:16px;color:var(--navy);margin:0 0 17px}
+
+.tip {
+  display:flex;
+  gap:11px;
+  margin:15px 0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.tip-icon {color:var(--primary);font-size:18px}
+
+.side-note {
+  background:#f0f7f8;
+  padding:14px;
+  border-radius:12px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:var(--primary);
+  font-weight:700;
+}
+
+.status:before {
+  content:"";
+  width:7px;height:7px;
+  background:#22a68d;
+  border-radius:50%;
+}
+
+@media(max-width:800px) {
+  .hero-grid {grid-template-columns:1fr;gap:30px}
+  .hero {padding:55px 0}
+  .hero-visual {min-height:330px}
+  .mascot-card {min-height:320px}
+  .features {grid-template-columns:repeat(2,1fr)}
+  .ai-layout {grid-template-columns:1fr}
+  .ai-sidebar {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+}
+
+@media(max-width:560px) {
+  .container {width:calc(100% - 30px)}
+  .header-inner {min-height:66px}
+  .brand {font-size:21px}
+  nav {gap:13px}
+  nav a {font-size:12px}
+  .nav-button {display:none}
+  .hero {padding:43px 0}
+  h1 {font-size:39px;letter-spacing:-1.5px}
+  .hero-description {font-size:15px}
+  .hero-visual {min-height:290px}
+  .mascot-card {min-height:285px}
+  .robot {width:205px;height:250px}
+  .float-card.one {left:0;top:20px}
+  .float-card.two {right:0;bottom:15px}
+  .trust-grid {grid-template-columns:1fr;padding:15px 0}
+  .trust-item {justify-content:flex-start}
+  .section {padding:55px 0}
+  .section-heading h2 {font-size:27px}
+  .features {grid-template-columns:1fr}
+  .ai-panel {padding:27px;display:block}
+  .ai-panel h2 {font-size:25px}
+  .ai-symbol {display:none}
+  .footer-inner {align-items:flex-start;flex-direction:column}
+  .ai-page {padding:28px 0 50px}
+  .ai-main-card {padding:20px}
+  .ai-title-row h1 {font-size:23px}
+  .ai-sidebar {grid-template-columns:1fr}
+  .about-card {padding:23px}
+}
 </style>
 </head>
+
 <body>
-<nav><a href="#home">Главная</a><a href="#about">О сайте</a><a href="#ai">ИИ-помощник</a></nav>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="AIMED — главная">
+      <div class="brand-icon">
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="12" width="44" height="38" rx="15" stroke="white" stroke-width="3"/>
+          <path d="M25 29h.1M39 29h.1" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <path d="M25 38q7 7 14 0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 3v9m-5-5h10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 50v5q0 6 6 6t6-6" stroke="white" stroke-width="3"/>
+        </svg>
+      </div>
+      AIM<span>ED</span>
+    </a>
+
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#about">О проекте</a>
+      <a href="#ai">ИИ-помощник</a>
+    </nav>
+
+    <a class="nav-button" href="#ai">Задать вопрос →</a>
+  </div>
+</header>
+
 <main>
+
+<!-- HOME -->
+
 <section id="home">
-<h1>Поймите, что назначил врач</h1>
-<p>Вставьте назначение и получите объяснение простыми словами: как принимать, чего остерегаться и что спросить на приёме.</p>
-<a class="cta" href="#ai">Спросить помощника</a>
+
+  <div class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Понятная медицина
+        </div>
+
+        <h1>
+          Разберитесь<br>
+          в своём <span>лечении.</span>
+        </h1>
+
+        <p class="hero-description">
+          Назначения врача не должны оставаться загадкой.
+          AIMED помогает понять медицинские рекомендации,
+          разобраться в лекарствах и подготовить вопросы врачу.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="#ai">
+            Спросить ИИ-помощника →
+          </a>
+          <a class="secondary-button" href="#about">
+            Как это работает
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="mascot-card">
+
+          <div class="float-card one">
+            <span class="float-icon">✚</span> Медицина понятнее
+          </div>
+
+          <div class="robot">
+            <svg viewBox="0 0 250 290" fill="none">
+              <!-- body -->
+              <path d="M54 174Q55 145 85 145H165Q195 145 196 174L211 265Q211 279 195 279H55Q39 279 39 265Z" fill="#F9FCFF" stroke="#B8D7E3" stroke-width="3"/>
+              <path d="M91 148L125 196L159 148" fill="#0B9294"/>
+              <path d="M92 150L125 196L158 150" stroke="#087D80" stroke-width="3"/>
+              <path d="M55 180Q26 192 39 230Q45 246 61 247L75 213" fill="#F1F8FC" stroke="#B8D7E3" stroke-width="3"/>
+              <path d="M195 180Q224 192 211 230Q205 246 189 247L175 213" fill="#F1F8FC" stroke="#B8D7E3" stroke-width="3"/>
+
+              <!-- stethoscope -->
+              <path d="M86 158V207Q86 239 125 239Q164 239 164 207V158" stroke="#183B57" stroke-width="7" stroke-linecap="round"/>
+              <path d="M125 239V250" stroke="#183B57" stroke-width="7"/>
+              <circle cx="125" cy="257" r="12" fill="#B4D8E2" stroke="#183B57" stroke-width="4"/>
+              <circle cx="125" cy="257" r="5" fill="#087D80"/>
+
+              <!-- head -->
+              <rect x="26" y="15" width="198" height="157" rx="52" fill="#F9FCFF" stroke="#B5D3E1" stroke-width="4"/>
+              <rect x="39" y="39" width="172" height="113" rx="39" fill="#16384E"/>
+              <rect x="49" y="47" width="152" height="94" rx="32" fill="#102C43"/>
+
+              <!-- eyes -->
+              <path d="M75 93Q88 72 101 93" stroke="#62E6E4" stroke-width="8" stroke-linecap="round"/>
+              <path d="M149 93Q162 72 175 93" stroke="#62E6E4" stroke-width="8" stroke-linecap="round"/>
+              <path d="M105 116Q125 133 145 116" stroke="#62E6E4" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- medical cross -->
+              <rect x="111" y="0" width="28" height="37" rx="7" fill="#0B9294"/>
+              <rect x="104" y="7" width="42" height="23" rx="7" fill="#0B9294"/>
+
+              <!-- ears -->
+              <rect x="15" y="69" width="17" height="52" rx="8" fill="#0B9294"/>
+              <rect x="218" y="69" width="17" height="52" rx="8" fill="#0B9294"/>
+
+              <!-- badge -->
+              <rect x="151" y="213" width="34" height="37" rx="8" fill="#E1F4F2" stroke="#9ACACB" stroke-width="2"/>
+              <path d="M168 220V243M157 231H179" stroke="#087D80" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="float-card two">
+            <span class="float-icon">♡</span> Ваш помощник AIMED
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">✚</div>
+        <div><strong>Простой язык</strong>Без сложных терминов</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">⌕</div>
+        <div><strong>Понятные ответы</strong>Разбор назначений</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">♡</div>
+        <div><strong>Ответственный подход</strong>Врач остаётся главным</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Возможности AIMED</div>
+        <h2>Медицина без лишней сложности</h2>
+        <p>Инструменты, которые помогают лучше понимать рекомендации медицинских специалистов.</p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <div class="feature-icon">✚</div>
+          <h3>Разбор назначений</h3>
+          <p>Вставьте назначение врача и получите объяснение его основных пунктов простыми словами.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">⌕</div>
+          <h3>Ответы на вопросы</h3>
+          <p>Уточните, для чего обычно применяют назначенные препараты и какие предосторожности учитывать.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">♡</div>
+          <h3>Подготовка к приёму</h3>
+          <p>Получите идеи вопросов, которые стоит обсудить с врачом или фармацевтом.</p>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-banner">
+    <div class="container">
+      <div class="ai-panel">
+        <div>
+          <h2>Остались вопросы по назначению?</h2>
+          <p>Наш ИИ-помощник поможет разобраться в медицинских рекомендациях и объяснит их понятным языком.</p>
+          <a class="primary-button" href="#ai">Перейти к помощнику →</a>
+        </div>
+        <div class="ai-symbol">✚</div>
+      </div>
+    </div>
+  </div>
+
 </section>
+
+<!-- ABOUT -->
+
 <section id="about" hidden>
-<h1>О сайте</h1>
-<p>Это помощник для пациентов. Он объясняет назначенное лечение, но не ставит диагноз, не назначает лекарства и не заменяет врача.</p>
-<p>Ответы пишет ИИ Gemini компании Google, и он может ошибаться. Перед любыми изменениями в лечении спросите врача или фармацевта.</p>
-<p>Текст вашего запроса отправляется в Google для получения ответа. Наш сервер его не сохраняет. Не вводите фамилию, адрес и номера документов.</p>
+  <div class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">О проекте</div>
+        <h2>Что такое AIMED?</h2>
+        <p>Помощник для более понятного общения пациента с медициной.</p>
+      </div>
+
+      <div class="about-card">
+        <h2>Наша задача</h2>
+
+        <p>
+          AIMED — информационный помощник, который объясняет
+          медицинские назначения и рекомендации простыми словами.
+        </p>
+
+        <p>
+          Сервис использует искусственный интеллект Google Gemini,
+          чтобы помочь пациентам разобраться в информации
+          и подготовиться к разговору с медицинским специалистом.
+        </p>
+
+        <h3>Что важно знать</h3>
+
+        <p>
+          AIMED не ставит диагнозы, не назначает лечение,
+          не заменяет врача и не принимает решения об изменении
+          дозировок или отмене препаратов.
+        </p>
+
+        <p>
+          Искусственный интеллект может допускать ошибки.
+          Проверяйте медицинскую информацию у врача или фармацевта.
+        </p>
+
+        <h3>Конфиденциальность</h3>
+
+        <p>
+          Текст запроса отправляется в Google для формирования ответа.
+          Сервер AIMED не сохраняет текст обращения.
+          Не указывайте ФИО, адрес, номера документов и другие
+          персональные данные.
+        </p>
+
+        <div class="notice">
+          При боли в груди, затруднённом дыхании, потере сознания
+          или отёке лица и горла немедленно звоните 112.
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- AI -->
+
 <section id="ai" hidden>
-<h1>ИИ-помощник</h1>
-<p><strong>Боль в груди, трудно дышать, отекают лицо или горло, потеря сознания: сразу звоните 112.</strong></p>
-<label for="rx">Назначение врача</label>
-<textarea id="rx" rows="6" maxlength="3000"></textarea>
-<label for="q">Что непонятно (необязательно)</label>
-<input id="q" maxlength="300">
-<button id="go">Объяснить</button>
-<div id="out" aria-live="polite"></div>
+  <div class="ai-page">
+    <div class="container">
+
+      <div class="breadcrumb">
+        <a href="#home">Главная</a> / ИИ-помощник
+      </div>
+
+      <div class="ai-layout">
+
+        <div class="ai-main-card">
+
+          <div class="ai-title-row">
+            <div class="ai-mini-robot">🤖</div>
+            <div>
+              <h1>ИИ-помощник AIMED</h1>
+              <div class="status">Помощник доступен</div>
+            </div>
+          </div>
+
+          <p class="ai-subtitle">
+            Разберём назначение врача вместе. Напишите, что вам непонятно.
+          </p>
+
+          <div class="emergency">
+            <strong>⚠ Важно: экстренные ситуации</strong>
+            При боли в груди, затруднённом дыхании, отёке лица
+            или горла, потере сознания немедленно звоните 112.
+          </div>
+
+          <label class="field-label" for="rx">
+            Назначение врача
+          </label>
+
+          <textarea
+            id="rx"
+            rows="6"
+            maxlength="3000"
+            placeholder="Например: название препарата, дозировка и схема приёма..."
+          ></textarea>
+
+          <p class="field-hint">
+            Вставьте текст назначения или перечислите назначенные препараты.
+          </p>
+
+          <label class="field-label" for="q">
+            Что именно непонятно?
+          </label>
+
+          <input
+            id="q"
+            maxlength="300"
+            placeholder="Например: для чего назначен этот препарат?"
+          >
+
+          <button class="primary-button" id="go" type="button">
+            ✦ Объяснить назначение
+          </button>
+
+          <div id="out" aria-live="polite" role="status"></div>
+
+        </div>
+
+        <aside class="ai-sidebar">
+
+          <div class="side-card">
+            <h3>Как получить ответ?</h3>
+
+            <div class="tip">
+              <span class="tip-icon">01</span>
+              <span>Вставьте назначение врача в первое поле.</span>
+            </div>
+
+            <div class="tip">
+              <span class="tip-icon">02</span>
+              <span>Напишите вопрос, который вас интересует.</span>
+            </div>
+
+            <div class="tip">
+              <span class="tip-icon">03</span>
+              <span>Нажмите кнопку и дождитесь объяснения.</span>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h3>Помните</h3>
+
+            <div class="tip">
+              <span class="tip-icon">✓</span>
+              <span>Не отменяйте лекарства самостоятельно.</span>
+            </div>
+
+            <div class="tip">
+              <span class="tip-icon">✓</span>
+              <span>Не изменяйте дозировки без врача.</span>
+            </div>
+
+            <div class="tip">
+              <span class="tip-icon">✓</span>
+              <span>Проверяйте сомнительную информацию у специалиста.</span>
+            </div>
+
+            <div class="side-note">
+              Ответы формируются искусственным интеллектом Google Gemini
+              и не являются медицинским заключением.
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </div>
 </section>
+
 </main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <a class="brand" href="#home">AIM<span>ED</span></a>
+      <p>Понятная медицина начинается с понимания.</p>
+    </div>
+    <p>© 2026 AIMED. Информационный помощник.</p>
+  </div>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-function route(){
-  const id=['about','ai'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
-  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const $ = id => document.getElementById(id);
+
+function route() {
+  const id = ['about','ai'].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : 'home';
+
+  document.querySelectorAll('main > section').forEach(section => {
+    section.hidden = section.id !== id;
+  });
+
+  document.querySelectorAll('nav a').forEach(link => {
+    if (link.hash === '#' + id) {
+      link.setAttribute('aria-current','page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  window.scrollTo({top:0,behavior:'instant'});
 }
-addEventListener('hashchange',route);route();
-$('go').onclick=async()=>{
-  const rx=$('rx').value.trim(),q=$('q').value.trim(),out=$('out');
-  if(!rx&&!q){out.textContent='Впишите назначение или вопрос.';return}
-  $('go').disabled=true;out.textContent='Готовлю объяснение…';
-  try{
-    const r=await fetch('/api/explain',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rx,q})});
-    const d=await r.json();
-    out.textContent=d.text||d.error;
-  }catch{out.textContent='Нет связи с сервером. Попробуйте ещё раз.'}
-  $('go').disabled=false;
+
+addEventListener('hashchange',route);
+route();
+
+$('go').onclick = async () => {
+  const rx = $('rx').value.trim();
+  const q = $('q').value.trim();
+  const out = $('out');
+  const button = $('go');
+
+  if (!rx && !q) {
+    out.className = 'visible';
+    out.textContent = 'Впишите назначение врача или свой вопрос.';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Готовим объяснение...';
+  out.className = 'visible loading';
+  out.textContent = 'ИИ-помощник анализирует ваш запрос. Пожалуйста, подождите.';
+
+  try {
+    const response = await fetch('/api/explain', {
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({rx,q})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Не удалось получить ответ.');
+    }
+
+    out.className = 'visible';
+    out.textContent = data.text || 'Ответ не получен. Попробуйте ещё раз.';
+
+  } catch(error) {
+    out.className = 'visible';
+    out.textContent = error.message || 'Нет связи с сервером. Попробуйте ещё раз.';
+
+  } finally {
+    button.disabled = false;
+    button.textContent = '✦ Объяснить назначение';
+  }
 };
 </script>
+
 </body>
 </html>
+

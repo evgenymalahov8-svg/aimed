@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Понятное лечение</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1c1f23;font:17px/1.65 system-ui,sans-serif}
+nav,main{max-width:38rem;margin:auto;padding:1.25rem 1.5rem}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.95rem}
+nav a{color:#6b7178;text-decoration:none;padding-bottom:.2rem}
+nav a[aria-current]{color:#1c1f23;border-bottom:2px solid #1f6f5c}
+main{padding-top:2.5rem}
+h1{font-size:2rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 1rem}
+label{display:block;margin:1.5rem 0 .4rem;font-size:.95rem;color:#50565d}
+textarea,input{width:100%;font:inherit;color:inherit;padding:.75rem;border:1px solid #dfe2e5;border-radius:6px;background:#fff}
+button,.cta{display:inline-block;margin-top:1.5rem;font:500 1rem system-ui,sans-serif;padding:.75rem 1.5rem;border:0;border-radius:6px;background:#1f6f5c;color:#fff;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid #1f6f5c;outline-offset:2px}
+#out{white-space:pre-wrap;border-top:1px solid #dfe2e5;padding-top:1.25rem;margin-top:1.5rem}
+#out:empty{display:none}
+</style>
+</head>
+<body>
+<nav><a href="#home">Главная</a><a href="#about">О сайте</a><a href="#ai">ИИ-помощник</a></nav>
+<main>
+<section id="home">
+<h1>Поймите, что назначил врач</h1>
+<p>Вставьте назначение и получите объяснение простыми словами: как принимать, чего остерегаться и что спросить на приёме.</p>
+<a class="cta" href="#ai">Спросить помощника</a>
+</section>
+<section id="about" hidden>
+<h1>О сайте</h1>
+<p>Это помощник для пациентов. Он объясняет назначенное лечение, но не ставит диагноз, не назначает лекарства и не заменяет врача.</p>
+<p>Ответы пишет ИИ Claude компании Anthropic, и он может ошибаться. Перед любыми изменениями в лечении спросите врача или фармацевта.</p>
+<p>Текст вашего запроса отправляется в Anthropic для получения ответа. Наш сервер его не сохраняет. Не вводите фамилию, адрес и номера документов.</p>
+</section>
+<section id="ai" hidden>
+<h1>ИИ-помощник</h1>
+<p><strong>Боль в груди, трудно дышать, отекают лицо или горло, потеря сознания: сразу звоните 112.</strong></p>
+<label for="rx">Назначение врача</label>
+<textarea id="rx" rows="6" maxlength="3000"></textarea>
+<label for="q">Что непонятно (необязательно)</label>
+<input id="q" maxlength="300">
+<button id="go">Объяснить</button>
+<div id="out" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function route(){
+  const id=['about','ai'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',route);route();
+$('go').onclick=async()=>{
+  const rx=$('rx').value.trim(),q=$('q').value.trim(),out=$('out');
+  if(!rx&&!q){out.textContent='Впишите назначение или вопрос.';return}
+  $('go').disabled=true;out.textContent='Готовлю объяснение…';
+  try{
+    const r=await fetch('/api/explain',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rx,q})});
+    const d=await r.json();
+    out.textContent=d.text||d.error;
+  }catch{out.textContent='Нет связи с сервером. Попробуйте ещё раз.'}
+  $('go').disabled=false;
+};
+</script>
+</body>
+</html>
